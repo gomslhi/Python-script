@@ -1,0 +1,60 @@
+import os
+import glob
+import shutil
+import pysftp
+from datetime import datetime  
+
+# define parameter
+today = datetime.now().date() 
+destination= r"D:\workdir\testing\destination"  
+
+# deklarasi sftp connection ke server IFE
+sftp_host = "10.13.234.65"
+sftp_username = "root"
+sftp_password = "@daNKatelin0910"
+remote_destination = ""
+remote_source = ""
+
+# testing sftp connection 
+try: 
+    with pysftp
+
+
+# testing function sync file
+def testing(folder_path):
+    try:
+        with open(r"D:\workdir\testing\output.txt", "w") as f:
+            for root, dirs, files in os.walk(folder_path):
+                for file in files:
+                    full_path = os.path.join(root, file)
+                    if os.path.isfile(full_path):
+                        file_date=datetime.fromtimestamp(os.path.getmtime(full_path)).date()  
+                        if file_date == today:
+                            print(full_path, file=f)
+                            shutil.copy(full_path, destination) 
+    except Exception as e:
+        print(f"error: {e}")
+
+
+# FUNCTION LIST FILE 
+def list_files_in_folder(folder_path):
+    try:
+        for root, dirs, files in os.walk(folder_path):
+            for file in files:
+                full_path = os.path.join(root, file)
+                if os.path.isfile(full_path):
+                    print(full_path) 
+    except Exception as e:
+        print(f"error: {e}")
+
+def list_files_recursive(folder_path):
+    return glob.glob(f"{folder_path}/**/*", recursive=True)
+
+
+folder_path = r"\\PWEMIAPID03\output\2025-08\00-CLAIM" 
+# folder_path = r"D:\workdir\testing"
+testing(folder_path)
+# list_files_in_folder(folder_path)
+# print(list_files_recursive(folder_path))
+
+
